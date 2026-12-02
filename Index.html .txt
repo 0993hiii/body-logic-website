@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BODY LOGIC | Your Body. Your Goals.</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">BODY<span>LOGIC.</span></div>
+
+    <div class="nav-links">
+      <a href="#about">Our Story</a>
+      <a href="#features">Features</a>
+      <a href="#designs">Our Designs</a>
+      <a href="#personalise">Discover You</a>
+    </div>
+
+    <div class="nav-actions">
+      <a href="#features" class="nav-button">Explore ↗</a>
+      <a href="#signup" class="signup-button">Log In / Sign Up</a>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">INTRODUCING A NEW ERA OF WELLNESS</p>
+
+        <h1>Your body.<br>Your goals.<br><span>Your logic.</span></h1>
+
+        <p class="hero-description">
+          Meet the smarter way to understand your body.
+          Personalised movement, better recovery and everyday safety.
+          All in one wearable.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#features" class="primary-button">Discover Body Logic ↗</a>
+          <a href="#about" class="secondary-button">Our mission</a>
+        </div>
+
+        <p class="small-note">DESIGNED AROUND YOU. NOT EVERYONE ELSE.</p>
+      </div>
+
+      <div class="hero-visual">
+        <div class="circle circle-one"></div>
+        <div class="circle circle-two"></div>
+
+        <div class="product-card">
+          <p class="product-label">BODY LOGIC · 001</p>
+
+          <div class="bracelet" id="bodyLogicBand">
+            <button class="safety-flap" onclick="toggleSafetyFlap()">
+              <span></span>
+            </button>
+            <div class="safety-switch" id="safetySwitch">
+              <button onclick="activateSafetyDemo()">SLIDE</button>
+            </div>
+          </div>
+
+          <p class="product-name">THE BODY LOGIC BAND</p>
+          <p class="product-subtitle">Simple. Soft. Designed around you.</p>
+        </div>
+
+        <div class="floating-tag">✦ Made for your goals</div>
+      </div>
+    </section>
+
+    <!-- OUR STORY -->
+    <section class="intro" id="about">
+      <p class="eyebrow">WHY WE CREATED BODY LOGIC</p>
+      <h2>Fitness isn't<br>one-size-fits-all.</h2>
+
+      <p>
+        We're changing the way people approach sport, fitness and wellbeing.
+        Instead of following unrealistic online routines, Body Logic
+        helps people discover a more personalised and balanced approach.
+      </p>
+    </section>
+
+    <!-- DESIGNS AND COLOURS -->
+    <section class="designs" id="designs">
+      <p class="eyebrow">THE BODY LOGIC COLLECTION</p>
+      <h2>Choose your colour</h2>
+
+      <div class="design-layout">
+
+        <div class="design-product">
+          <div class="bracelet-display">
+            <div class="bracelet-large" id="colourChangingBand">
+              <div class="design-safety-button"></div>
+            </div>
+          </div>
+
+          <h3>THE BODY LOGIC BAND</h3>
+          <p>Soft silicone · Everyday comfort</p>
+          <h3>$129 AUD</h3>
+        </div>
+
+        <div class="colour-options">
+
+          <button class="colour-card" onclick="changeBandColour('#e9b9ca', this)">
+            <span class="colour-circle blush"></span>
+            Blush Pink
+          </button>
+
+          <button class="colour-card" onclick="changeBandColour('#cfc2e8', this)">
+            <span class="colour-circle lavender"></span>
+            Lavender
+          </button>
+
+          <button class="colour-card" onclick="changeBandColour('#eee6d8', this)">
+            <span class="colour-circle cream"></span>
+            Cloud Cream
+          </button>
+
+          <button class="colour-card" onclick="changeBandColour('#37313d', this)">
+            <span class="colour-circle black"></span>
+            Midnight
+          </button>
+
+          <button class="colour-card" onclick="changeBandColour('#c5ddec', this)">
+            <span class="colour-circle blue"></span>
+            Baby Blue
+          </button>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features" id="features">
+      <p class="eyebrow">MORE THAN JUST A WEARABLE</p>
+      <h2>Designed around<br>your everyday life.</h2>
+
+      <div class="feature-grid">
+
+        <div class="feature-card">
+          <span>01 · PERSONALISATION</span>
+          <div class="feature-icon">♡</div>
+          <h3>Your Personal Routine</h3>
+          <p>
+            Discover activities and example workout routines
+            based on your interests, preferences and goals.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <span>02 · WELLNESS</span>
+          <div class="feature-icon">✧</div>
+          <h3>Understand Your Body</h3>
+          <p>
+            Explore a wellness dashboard concept featuring
+            activity, recovery and health-tracking information.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <span>03 · EVERYDAY SAFETY</span>
+          <div class="feature-icon">♢</div>
+          <h3>Safety Innovation</h3>
+          <p>
+            Explore our proposed drink-safety technology,
+            designed to investigate possible warning signs
+            and encourage safer choices.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <span>04 · DESIGN</span>
+          <div class="feature-icon">♡</div>
+          <h3>Made For You</h3>
+          <p>
+            A soft silicone band, beautiful colour choices
+            and a comfortable everyday design.
+          </p>
+        </div>
+
+      </div>
+
+      <p class="small-note">
+        PRODUCT CONCEPT · FEATURES ARE SUBJECT TO DEVELOPMENT AND TESTING
+      </p>
+    </section>
+
+    <!-- PERSONALISATION QUIZ -->
+    <section class="personalise" id="personalise">
+      <p class="eyebrow">YOUR BODY. YOUR GOALS.</p>
+      <h2>Discover your logic.</h2>
+
+      <p>
+        Answer a few questions to explore your personalised
+        Body Logic example routine.
+      </p>
+
+      <div id="quiz-area">
+        <button class="primary-button" onclick="startQuiz()">
+          Start your quiz ↗
+        </button>
+      </div>
+    </section>
+
+    <!-- SIGN UP -->
+    <section class="intro" id="signup">
+      <p class="eyebrow">BECOME PART OF BODY LOGIC</p>
+      <h2>Your journey<br>starts here.</h2>
+
+      <p>
+        Discover a new approach to personalised wellness.
+        Be part of the Body Logic experience.
+      </p>
+
+      <a href="#personalise" class="primary-button">
+        Discover your profile ↗
+      </a>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="logo">BODY<span>LOGIC.</span></div>
+    <p>Your body. Your goals. Your logic.</p>
+    <p class="footer-note">DESIGNED AROUND YOU.</p>
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

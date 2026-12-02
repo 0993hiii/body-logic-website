@@ -1,0 +1,193 @@
+// BODY LOGIC WEBSITE INTERACTIONS
+
+// 1. CHANGE BRACELET COLOUR
+
+function changeBandColour(colour, button) {
+  const band = document.getElementById("colourChangingBand");
+
+  if (!band) return;
+
+  band.style.borderColor = colour;
+
+  // Keep the safety detail visible
+  const safetyButton = band.querySelector(".design-safety-button");
+  safetyButton.style.backgroundColor = colour;
+
+  // Highlight selected colour
+  document.querySelectorAll(".colour-card").forEach(card => {
+    card.classList.remove("selected");
+  });
+
+  button.classList.add("selected");
+}
+
+
+// 2. SAFETY DEMONSTRATION
+
+function toggleSafetyFlap() {
+  const flap = document.querySelector(".safety-flap");
+
+  flap.classList.toggle("flap-open");
+}
+
+function activateSafetyDemo() {
+  const button = document.querySelector(".safety-switch button");
+
+  button.textContent = "ACTIVATED ✓";
+  button.style.background = "#c28da8";
+
+  setTimeout(() => {
+    button.textContent = "SLIDE";
+    button.style.background = "#37313d";
+  }, 2000);
+}
+
+
+// 3. QUIZ
+
+let activity = "";
+let goal = "";
+let gymAccess = "";
+
+function startQuiz() {
+  const area = document.getElementById("quiz-area");
+
+  area.innerHTML = `
+    <div class="quiz-box">
+      <p class="eyebrow">QUESTION 01</p>
+      <h3>Let's get to know you! ♡</h3>
+      <p>What activity do you enjoy most?</p>
+
+      <button class="quiz-option" onclick="chooseActivity('Dance and movement')">♡ Dance and movement</button>
+
+      <button class="quiz-option" onclick="chooseActivity('Team sports')">✦ Team sports</button>
+
+      <button class="quiz-option" onclick="chooseActivity('Gym and fitness')">✧ Gym and fitness</button>
+
+      <button class="quiz-option" onclick="chooseActivity('Walking and outdoor activities')">☼ Walking and outdoor activities</button>
+    </div>
+  `;
+}
+
+
+// 4. CHOOSE ACTIVITY
+
+function chooseActivity(answer) {
+  activity = answer;
+
+  document.getElementById("quiz-area").innerHTML = `
+    <div class="quiz-box">
+      <p class="eyebrow">QUESTION 02</p>
+      <h3>What is your main goal?</h3>
+
+      <button class="quiz-option" onclick="chooseGoal('Building confidence')">Building confidence</button>
+
+      <button class="quiz-option" onclick="chooseGoal('Improving fitness')">Improving fitness</button>
+
+      <button class="quiz-option" onclick="chooseGoal('Learning new skills')">Learning new skills</button>
+
+      <button class="quiz-option" onclick="chooseGoal('Having fun')">Having fun</button>
+    </div>
+  `;
+}
+
+
+// 5. CHOOSE GOAL
+
+function chooseGoal(answer) {
+  goal = answer;
+
+  document.getElementById("quiz-area").innerHTML = `
+    <div class="quiz-box">
+      <p class="eyebrow">QUESTION 03</p>
+      <h3>Do you have access to a gym?</h3>
+
+      <button class="quiz-option" onclick="showSchedule('Yes')">Yes</button>
+
+      <button class="quiz-option" onclick="showSchedule('No')">No</button>
+    </div>
+  `;
+}
+
+
+// 6. CREATE PERSONAL EXAMPLE SCHEDULE
+
+function showSchedule(answer) {
+  gymAccess = answer;
+
+  let thursdayActivity;
+
+  if (gymAccess === "Yes") {
+    thursdayActivity = `
+      Optional supervised gym session.
+      Example equipment: stationary bike or seated row machine.
+      Ask a qualified instructor to help you use equipment safely.
+    `;
+  } else {
+    thursdayActivity = `
+      Optional enjoyable movement at home,
+      such as dancing, stretching or a walk.
+    `;
+  }
+
+  document.getElementById("quiz-area").innerHTML = `
+    <div class="quiz-box">
+
+      <p class="eyebrow">YOUR BODY LOGIC PROFILE</p>
+
+      <h3>Your week, your way. ✨</h3>
+
+      <p><strong>Favourite activity:</strong> ${activity}</p>
+
+      <p><strong>Your goal:</strong> ${goal}</p>
+
+      <p><strong>Gym access:</strong> ${gymAccess}</p>
+
+      <br>
+
+      <h3>Your example weekly schedule</h3>
+
+      <p><strong>MONDAY</strong><br>
+      Enjoy an activity you like: ${activity}.</p>
+
+      <p><strong>TUESDAY</strong><br>
+      Choose an enjoyable activity or take a rest day.</p>
+
+      <p><strong>WEDNESDAY</strong><br>
+      Recovery and relaxation.</p>
+
+      <p><strong>THURSDAY</strong><br>
+      ${thursdayActivity}</p>
+
+      <p><strong>FRIDAY</strong><br>
+      Explore something that supports your goal: ${goal.toLowerCase()}.</p>
+
+      <p><strong>SATURDAY</strong><br>
+      Enjoy an outdoor activity if you feel like it.</p>
+
+      <p><strong>SUNDAY</strong><br>
+      Rest and recharge.</p>
+
+      <br>
+
+      <h3>How Body Logic helps</h3>
+
+      <p>
+      Your answers help create an example routine
+      based on your interests and preferences.
+      </p>
+
+      <p class="small-note">
+      DEMONSTRATION ONLY · EXAMPLE ROUTINE,
+      NOT MEDICAL OR TRAINING ADVICE
+      </p>
+
+      <br>
+
+      <button class="primary-button" onclick="startQuiz()">
+      Retake your quiz ↗
+      </button>
+
+    </div>
+  `;
+}
